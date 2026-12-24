@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MindMate X — Your Intelligent Space</title>
+<style>
+:root{--bg:#0b1220;--panel:#111d30;--panel2:#15243a;--line:#263952;--blue:#2563eb;--cyan:#22d3ee;--text:#f8fafc;--muted:#9aabc1;--soft:#dbeafe}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#16365a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,textarea{font:inherit}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{background:#0d1727;border-right:1px solidvar(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#06111f;font-weight:900;font-size:20px;box-shadow:0 8px 25px #22d3ee30}.brand strong{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.new-chat{border:0;background:linear-gradient(110deg,var(--blue),#1689c7);color:white;padding:12px 14px;border-radius:12px;text-align:left;font-weight:700;cursor:pointer}.nav-label{font-size:10px;letter-spacing:1.8px;color:#71839b;padding:0 10px;margin-bottom:4px}.nav button{width:100%;border:0;background:transparent;color:#c7d5e6;text-align:left;padding:10px;border-radius:10px;cursor:pointer;margin:2px 0}.nav button:hover,.nav button.active{background:#1b2c44;color:white}.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px}.side-bottom b{color:#dbeafe;display:block;margin-bottom:4px}main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:72px;border-bottom:1px solid #26395299;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.status{font-size:12px;color:#9aabc1}.status span{display:inline-block;width:7px;height:7px;background:#34d399;border-radius:50%;margin-right:7px}.profile{width:34px;height:34px;border-radius:50%;background:#1d3b5b;border:1px solid #3b82f6;display:grid;place-items:center;color:#bfdbfe;font-weight:700}
+.content{width:min(900px,100%);margin:0 auto;padding:38px 28px 24px;flex:1;display:flex;flex-direction:column}.welcome{margin:14px 0 26px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.welcome h1{font-size:clamp(28px,5vw,43px);line-height:1.12;margin:9px 0}.welcome h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#67e8f9);background-clip:text;color:transparent}.welcome p{color:var(--muted);margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.card{border:1px solidvar(--line);background:linear-gradient(145deg,#14243a,#101b2d);border-radius:15px;padding:16px;cursor:pointer;text-align:left;color:var(--text);transition:.2s}.card:hover{transform:translateY(-3px);border-color:#3b82f6}.card .symbol{font-size:20px;color:var(--cyan)}.card b{display:block;margin:8px 0 3px}.card small{color:var(--muted)}
+.chat{flex:1;min-height:190px;border:1px solid var(--line);border-radius:18px;background:#0f1b2cbb;padding:18px;display:flex;flex-direction:column;gap:14px}.chat-head{display:flex;justify-content:space-between;align-items:center;color:#cbd5e1;font-size:13px;padding-bottom:10px;border-bottom:1px solid#263952}.chat-head small{color:#6ee7b7}.messages{display:flex;flex-direction:column;gap:13px;overflow:auto;max-height:340px;padding:4px}.msg{max-width:85%;padding:11px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:#172941;border:1px solid #294563;color:#e2e8f0}.msg.user{align-self:flex-end;background:#1d4ed8;color:white}.empty{text-align:center;color:#71839b;padding:26px 8px}.composer{display:flex;align-items:flex-end;gap:9px;border:1px solid #38516e;background:#0b1626;border-radius:15px;padding:9px;margin-top:14px}.composer textarea{resize:none;max-height:130px;min-height:42px;flex:1;background:transparent;color:white;border:0;outline:0;padding:10px}.composer textarea::placeholder{color:#71839b}.icon-btn,.send{border:0;border-radius:11px;width:42px;height:42px;cursor:pointer;display:grid;place-items:center}.icon-btn{background:#1c2d44;color:#b9d9f3}.icon-btn.listening{background:#7f1d1d;color:white;animation:pulse 1s infinite}.send{background:linear-gradient(135deg,var(--blue),#0891b2);color:white;font-size:18px}.hint{text-align:center;color:#71839b;font-size:11px;margin-top:10px}.mobile-brand{display:none}@keyframes pulse{50%{box-shadow:0 0 0 7px #ef444433}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:60px;padding:0 18px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:800}.mobile-brand .logo{width:30px;height:30px;font-size:16px}.content{padding:25px 16px}.cards{grid-template-columns:1fr}.card{display:flex;align-items:center;gap:12px}.card .symbol{font-size:24px}.card b{margin:0}.card small{display:block}.card-text{flex:1}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">M</div><div><strong>MindMate X</strong><small>THINK BEYOND LIMITS</small></div></div>
+  <button class="new-chat" id="newChat">＋ &nbsp; New conversation</button>  <div class="nav"><div class="nav-label">WORKSPACE</div>
+    <button class="active" data-prompt="">✦ &nbsp; AI Assistant</button>
+    <button data-prompt="Help me write something clearly and professionally.">✎ &nbsp; Writing Studio</button>
+    <button data-prompt="Help me understand a study topic step by step.">▤ &nbsp; Study Assistant</button>
+    <button data-prompt="Help me organise my tasks and goals.">◷ &nbsp; Smart Planner</button>
+    <button data-prompt="Give me some original creative project ideas.">✧ &nbsp; Idea Generator</button>
+  </div> <div class="side-bottom"><b>MindMate X · Preview</b>Your personal AI workspace. Connect an AI service to enable live responses.</div>
+</aside>
+<main>
+  <header class="topbar"><div class="mobile-brand"><div class="logo">M</div> MindMate X</div><div class="status"><span></span> Workspace ready</div><div class="profile">M</div></header>
+  <section class="content">
+    <div class="welcome"><div class="eyebrow">YOUR INTELLIGENT SPACE</div><h1>Good day. What are we<br><em>thinking about?</em></h1><p>Ask, create, learn, and plan — all in one place.</p></div>
+    <div class="cards">
+      <button class="card" data-prompt="Help me draft a clear, engaging message."><span class="symbol">✎</span><span class="card-text"><b>Writing Studio</b><small>Messages, emails and ideas</small></span></button>
+      <button class="card" data-prompt="Explain a topic to me in simple steps, then give me a short recap."><span class="symbol">▤</span><span class="card-text"><b>Study Assistant</b><small>Learn difficult topics simply</small></span></button>
+      <button class="card" data-prompt="Help me plan my tasks for today."><span class="symbol">◷</span><span class="card-text"><b>Smart Planner</b><small>Organise goals and tasks</small></span></button>    </div>
+    <section class="chat">
+      <div class="chat-head"><span>✦ &nbsp; Conversation</span><small>● Private preview</small></div>
+      <div class="messages" id="messages"><div class="empty" id="empty">Your next idea starts here.<br>Type a message or use the microphone.</div></div>
+    </section>
+    <div class="composer">
+      <button class="icon-btn" id="mic" title="Use voice input" aria-label="Use voice input">🎙</button>
+      <textarea id="prompt" rows="1" placeholder="Message MindMate X..."></textarea>
+      <button class="send" id="send" title="Send message" aria-label="Send message">➤</button>
+    </div>
+    <div class="hint">Enter to send · Shift + Enter for a new line · Voice features depend on browser support</div>
+  </section>
+</main>
+</div>
+<script>
+const messages=document.getElementById('messages'), input=document.getElementById('prompt'), send=document.getElementById('send'), mic=document.getElementById('mic');
+function addMessage(text,who){const empty=document.getElementById('empty');if(empty)empty.remove();const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+async function submit(text){const value=(text??input.value).trim();if(!value)return;addMessage(value,'user');input.value='';input.style.height='42px';const waiting=addMessage('Connecting to your AI assistant…','ai');
+ try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value})});if(!response.ok)throw new Error('AI backend is not connected yet.');const data=await response.json();waiting.textContent=data.reply||data.message||'The AI service returned an empty response.'}
+ catch(e){waiting.textContent='MindMate X is ready for its AI connection. To receive real AI answers, connect a secure backend at POST /api/chat. Do not put an API key in this HTML file.'}
+}send.addEventListener('click',()=>submit());input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+input.addEventListener('input',()=>{input.style.height='42px';input.style.height=Math.min(input.scrollHeight,130)+'px'});
+document.getElementById('newChat').addEventListener('click',()=>{messages.innerHTML='<div class="empty" id="empty">Your next idea starts here.<br>Type a message or use the microphone.</div>'});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.prompt;if(p){input.value=p;input.focus()}else{input.value='';input.focus()}}));
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.lang='en-IN';recognition.interimResults=false;recognition.onstart=()=>mic.classList.add('listening');recognition.onend=()=>mic.classList.remove('listening');recognition.onresult=e=>{input.value=e.results[0][0].transcript;input.focus()};recognition.onerror=()=>mic.classList.remove('listening');mic.addEventListener('click',()=>{try{recognition.start()}catch(e){}})}else{mic.title='Voice input is not supported in this browser';mic.addEventListener('click',()=>addMessage('Voice input is not supported in this browser. Try a supported browser or use text chat.','ai'))}
+</script>
+</body>
+</html>
